@@ -9,6 +9,8 @@ TEAM=7A8M3VBA7Q
 rsync -a --delete --exclude .DS_Store manifest.json background content popup options lib safari/extension/
 mkdir -p safari/extension/icons
 cp icons/icon16.png icons/icon48.png icons/icon128.png safari/extension/icons/
+# Files downloaded or unzipped on this Mac carry com.apple.quarantine, which App Store Connect rejects (ITMS-91109)
+xattr -dr com.apple.quarantine "safari/Cookie Away" safari/extension 2>/dev/null || true
 version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' manifest.json)
 build=$(date +%Y%m%d%H%M)   # must grow with every upload
 archive="safari/release/Cookie Away $version ($build).xcarchive"
