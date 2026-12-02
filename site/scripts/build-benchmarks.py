@@ -63,9 +63,12 @@ for k, v in fill.items(): page = page.replace('{{' + k + '}}', str(v))
 assert '{{' not in page, re.findall(r'{{\w+}}', page)
 (ROOT / 'benchmarks.html').write_text(page)
 
-# Homepage numbers
-ix = (ROOT / 'index.html').read_text()
-for k, v in {'free': f'{ca["free_ok_now"]}/{ca["free_n"]}', 'wall': f'{ca["wall_safe"]}/{ca["wall_n"]}', 'pay': str(ca['paypage']), 'tested': str(len(sites))}.items():
-    ix = re.sub(rf'(<[^>]+data-bench="{k}"[^>]*>).*?(</)', rf'\g<1>{v}\g<2>', ix, count=0, flags=re.S)
-(ROOT / 'index.html').write_text(ix)
+# Result numbers on the other pages (any element with data-bench)
+nums = {'free': f'{ca["free_ok_now"]}/{ca["free_n"]}', 'wall': f'{ca["wall_safe"]}/{ca["wall_n"]}', 'pay': str(ca['paypage']), 'tested': str(len(sites))}
+for f in ROOT.glob('*.html'):
+    if f.name in ('benchmarks.html', 'benchmarks.template.html', 'styleguide.html'): continue
+    ix = f.read_text()
+    for k, v in nums.items():
+        ix = re.sub(rf'(<[^>]+data-bench="{k}"[^>]*>).*?(</)', rf'\g<1>{v}\g<2>', ix, count=0, flags=re.S)
+    f.write_text(ix)
 print(json.dumps({'cookieAway': ca, 'consentOMatic': com, 'tested': tested}, indent=1))

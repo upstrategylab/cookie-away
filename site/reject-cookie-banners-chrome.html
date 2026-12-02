@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can Chrome reject cookie banners automatically? · Cookie Away</title>
+<meta name="description" content="Chrome has no setting that answers cookie banners. Cookie Away is a free, open-source extension that clicks Reject for you, even when it’s hidden in the settings.">
+<link rel="canonical" href="https://www.cookieaway.com/reject-cookie-banners-chrome">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.cookieaway.com/reject-cookie-banners-chrome">
+<meta property="og:title" content="Can Chrome reject cookie banners automatically?">
+<meta property="og:description" content="Not on its own. Here’s what Chrome’s settings do, what banner hiders do, and how to make Chrome say no for you.">
+<meta property="og:image" content="https://www.cookieaway.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF3FAF">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/fonts.css">
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/motion.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/home.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
+{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cookie Away", "item": "https://www.cookieaway.com/"}, {"@type": "ListItem", "position": 2, "name": "Chrome and cookie banners", "item": "https://www.cookieaway.com/reject-cookie-banners-chrome"}]},
+{"@type": "FAQPage", "mainEntity": [
+{"@type": "Question", "name": "Can Chrome reject cookie banners automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. Chrome has no setting that answers cookie banners, because each banner is part of the website, not the browser. An extension such as Cookie Away can answer them for you: it clicks Reject, or opens the site’s cookie settings, switches off what it can and saves."}},
+{"@type": "Question", "name": "Does blocking third-party cookies in Chrome stop cookie banners?", "acceptedAnswer": {"@type": "Answer", "text": "No. Blocking third-party cookies limits what other sites can store in your browser, but the site still shows its banner and still waits for your answer about its own cookies and its partners’."}},
+{"@type": "Question", "name": "Is there an extension that automatically says no to cookies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cookie Away is a free, open-source Chrome extension that rejects cookie banners for you, including ones where Reject is hidden behind a settings screen. We publish every test result, misses included, so you can see which sites it handles before you install it."}},
+{"@type": "Question", "name": "Will Cookie Away ever accept cookies for me?", "acceptedAnswer": {"@type": "Answer", "text": "Not unless you ask it to. When a banner has no way to say no, Cookie Away leaves it for you, and you can change that in its settings. Pay-or-accept walls are always left alone, because rejecting there means paying for a subscription."}},
+{"@type": "Question", "name": "How is Cookie Away different from I still don’t care about cookies?", "acceptedAnswer": {"@type": "Answer", "text": "I still don’t care about cookies mostly hides banners, and its listing says that where a site needs an answer it accepts the cookie policy for you, sometimes all cookies. Cookie Away answers no, and only accepts if you turn that on yourself."}},
+{"@type": "Question", "name": "Does Cookie Away work in Edge, Brave and Arc?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cookie Away installs from the Chrome Web Store in Chromium browsers, including Edge, Brave and Arc. A Safari version is on its way to the App Store."}},
+{"@type": "Question", "name": "Does it work on Chrome for Android or iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Chrome on phones doesn’t run extensions, so for now Cookie Away works on desktop and laptop computers."}}
+]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></symbol>
+    <symbol id="i-chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4h8.6M8.9 13.8 4.6 6.3M15.1 13.8l-4.3 7.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.3 1.7M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.3-1.7"/><path d="M9.9 14.1a3 3 0 0 1 4.2-4.2M4 20 20 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<header class="ca-wrap">
+  <nav class="ca-nav" aria-label="Main">
+    <a class="ca-nav__brand" href="/"><span data-mascot></span>Cookie Away</a>
+    <ul class="ca-nav__links">
+      <li><a href="/#how">How it works</a></li><li><a href="/benchmarks">Results</a></li><li><a href="/#install">Install</a></li><li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="ca-nav__end"><a class="ca-ghstar" href="https://github.com/upstrategylab/cookie-away" target="_blank" rel="noopener"><span><svg><use href="#i-github"/></svg>Star</span><span class="ca-ghstar__count"><svg class="ca-ghstar__star"><use href="#i-star"/></svg><span data-stars>…</span></span></a></div>
+  </nav>
+</header>
+
+<main>
+  <section class="h-hero ca-wrap l-hero">
+    <div class="h-hero__copy">
+      <nav class="ca-crumbs" aria-label="Breadcrumb"><a href="/">Cookie Away</a><span aria-hidden="true">›</span><span aria-current="page">Chrome and cookie banners</span></nav>
+      <h1 class="l-title">Can Chrome reject cookie banners <span class="ca-hl">for you</span>?</h1>
+      <p class="ca-lead">Not on its own. Chrome has no setting that answers cookie banners: its cookie controls decide what gets stored, but every site still asks. Cookie Away is a free, open-source Chrome extension that answers for you. It clicks Reject, or opens the settings, switches off what it can and saves.</p>
+      <div class="ca-row">
+        <a class="ca-btn ca-btn--lg" href="https://chromewebstore.google.com/detail/cookie-away/kfgncknoeacelcjpkgkfbcklcmgnpplf" target="_blank" rel="noopener"><svg class="ca-i"><use href="#i-chrome"/></svg>Add to Chrome, free</a>
+        <a class="ca-btn ca-btn--line ca-btn--lg" href="/benchmarks">See the test results</a>
+      </div>
+      <p class="ca-micro h-hero__note"><span class="ca-tag ca-tag--ok">On the Chrome Web Store</span> Works in Chrome, Edge, Brave and Arc.</p>
+    </div>
+    <figure class="h-hero__art">
+      <div class="ca-browser ca-demo" data-demo="loop" role="img" aria-label="A cookie banner on a news site. Kooky, the Cookie Away mascot, clicks Reject all and the banner disappears.">
+        <div class="ca-browser__bar"><i></i><i></i><i></i><span class="ca-browser__url">news.example.com/the-article-you-wanted</span><img class="ca-browser__ext" src="/assets/icon48.png" alt="" width="26" height="26"></div>
+        <div class="ca-browser__page" aria-hidden="true">
+          <div class="ca-skel ca-skel--h"></div><div class="ca-skel"></div><div class="ca-skel" style="width:92%"></div><div class="ca-skel ca-skel--img"></div><div class="ca-skel"></div><div class="ca-skel" style="width:80%"></div>
+          <div class="ca-dim"></div>
+          <div class="ca-cbanner"><b>We value your privacy</b>We and our 847 partners use cookies to personalise ads and content, measure performance and develop products.<div class="ca-cbanner__btns"><button class="is-accept" tabindex="-1">Accept all</button><button tabindex="-1" class="is-reject">Reject all</button><button class="is-manage" tabindex="-1">Manage options</button></div></div>
+          <span class="ca-demo__mascot" data-mascot></span>
+          <span class="ca-toast ca-demo__toast"><span data-mascot></span>Rejected <small>“Reject all”</small></span>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="h-sec ca-white" id="options"><div class="ca-wrap">
+    <div class="h-head"><span class="ca-eyebrow">Your options</span><h2>Blocking cookies, hiding banners and saying no aren’t the same thing.</h2><p class="ca-lead">Only one of them tells the site you said no.</p></div>
+    <div class="h-cards h-cards--3">
+      <article class="ca-card" data-reveal style="--i:0"><span class="ca-icon-sticker"><svg class="ca-i"><use href="#i-shield"/></svg></span><h3>Chrome’s cookie settings</h3><p class="ca-small"><b>Settings → Privacy and security → Third-party cookies</b> limits what other sites can store. The banner still appears, because the site is asking about its own cookies and its partners’.</p></article>
+      <article class="ca-card ca-card--soft" data-reveal style="--i:1"><span class="ca-icon-sticker" style="background:#fff"><svg class="ca-i"><use href="#i-eyeoff"/></svg></span><h3>Banner hiders</h3><p class="ca-small">Ad-blocker filter lists, and Brave’s built-in cookie notice blocking, make the banner disappear. The site never hears an answer, and some keep tracking until you give one.</p></article>
+      <article class="ca-card ca-card--pink" data-reveal style="--i:2"><span class="ca-icon-sticker" style="background:#fff"><svg class="ca-i"><use href="#i-check"/></svg></span><h3>Cookie Away</h3><p class="ca-small">Clicks Reject. If there’s no Reject button, it opens the settings, switches off every optional category it can and saves. The site records a no.</p><span data-googly="22" data-googly-pos="ca-eyes--corner"></span></article>
+    </div>
+  </div></section>
+
+  <section class="h-sec ca-ink" id="setup"><div class="ca-wrap h-split">
+    <div class="h-head" style="margin:0"><span class="ca-eyebrow">Set it up once</span><h2>One install, then Chrome says no for you.</h2><p class="ca-lead l-lead-ink">No account and no settings to learn. It runs on every site you open until you turn it off.</p></div>
+    <ol class="ca-steps l-steps">
+      <li><div><b>Add Cookie Away to Chrome</b> from the <a href="https://chromewebstore.google.com/detail/cookie-away/kfgncknoeacelcjpkgkfbcklcmgnpplf" target="_blank" rel="noopener">Chrome Web Store</a>. The same listing works in Edge, Brave and Arc.</div></li>
+      <li><div><b>Browse as usual.</b> Kooky’s toolbar icon shows what it did on each page: rejected, settings saved, or left for you.</div></li>
+      <li><div><b>Still seeing a banner?</b> Press Report in the popup. It opens a pre-filled GitHub issue, and we add the site to the next version.</div></li>
+      <li><div><b>Need a site left alone?</b> Turn Cookie Away off for that site from the same popup.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="h-sec" id="results"><div class="ca-wrap">
+    <div class="h-head"><span class="ca-eyebrow">In our tests</span><h2>It doesn’t catch every banner, and we show you which ones it misses.</h2><p class="ca-lead">We tested Cookie Away against Consent-O-Matic on <span data-bench="tested">69</span> European sites and published every result.</p></div>
+    <div class="h-results">
+      <div class="ca-statcard"><p class="ca-stat" data-bench="free">26/27</p><p>banners with a free “no” answered</p></div>
+      <div class="ca-statcard"><p class="ca-stat" data-bench="wall">30/30</p><p>pay-or-accept walls handled without paying</p></div>
+      <div class="ca-statcard"><p class="ca-stat"><em data-bench="pay">0</em></p><p>trips to a payment page</p></div>
+    </div>
+    <div class="ca-row"><a class="ca-btn ca-btn--line" href="/benchmarks">See every site <svg class="ca-i"><use href="#i-arrow"/></svg></a></div>
+  </div></section>
+
+  <section class="h-sec ca-white" id="faq"><div class="ca-wrap">
+    <div class="h-head"><span class="ca-eyebrow">Questions</span><h2>Chrome and cookie banners, answered.</h2></div>
+    <div>
+      <details class="ca-faq"><summary>Can Chrome reject cookie banners automatically?</summary><div class="ca-faq__body"><p>Not by itself. Chrome has no setting that answers cookie banners, because each banner is part of the website, not the browser. An extension such as Cookie Away can answer them for you: it clicks Reject, or opens the site’s cookie settings, switches off what it can and saves.</p></div></details>
+      <details class="ca-faq"><summary>Does blocking third-party cookies in Chrome stop cookie banners?</summary><div class="ca-faq__body"><p>No. Blocking third-party cookies limits what other sites can store in your browser, but the site still shows its banner and still waits for your answer about its own cookies and its partners’.</p></div></details>
+      <details class="ca-faq"><summary>Is there an extension that automatically says no to cookies?</summary><div class="ca-faq__body"><p>Yes. Cookie Away is a free, open-source Chrome extension that rejects cookie banners for you, including ones where Reject is hidden behind a settings screen. We publish <a href="/benchmarks">every test result</a>, misses included, so you can see which sites it handles before you install it.</p></div></details>
+      <details class="ca-faq"><summary>Will Cookie Away ever accept cookies for me?</summary><div class="ca-faq__body"><p>Not unless you ask it to. When a banner has no way to say no, Cookie Away leaves it for you, and you can change that in its settings. Pay-or-accept walls are always left alone, because rejecting there means paying for a subscription.</p></div></details>
+      <details class="ca-faq"><summary>How is Cookie Away different from I still don’t care about cookies?</summary><div class="ca-faq__body"><p>I still don’t care about cookies mostly hides banners, and its listing says that where a site needs an answer it accepts the cookie policy for you, sometimes all cookies. Cookie Away answers no, and only accepts if you turn that on yourself.</p></div></details>
+      <details class="ca-faq"><summary>Does Cookie Away work in Edge, Brave and Arc?</summary><div class="ca-faq__body"><p>Yes. Cookie Away installs from the Chrome Web Store in Chromium browsers, including Edge, Brave and Arc. A Safari version is on its way to the App Store.</p></div></details>
+      <details class="ca-faq"><summary>Does it work on Chrome for Android or iPhone?</summary><div class="ca-faq__body"><p>Not yet. Chrome on phones doesn’t run extensions, so for now Cookie Away works on desktop and laptop computers.</p></div></details>
+    </div>
+  </div></section>
+</main>
+
+<footer class="ca-footer">
+  <div class="ca-wrap">
+    <div class="ca-footer__top">
+      <div><span class="ca-nav__brand" style="color:#fff"><span data-mascot></span>Cookie Away</span><p style="margin-top:var(--s-4);max-width:24rem">A small Chrome extension that says no to cookie banners for you. Free and open source, made by <a href="https://upstrategylab.com">Up Strategy Lab</a>.</p></div>
+      <div><h4>Extension</h4><ul><li><a href="/#install">Install</a></li><li><a href="/#how">How it works</a></li><li><a href="/benchmarks">Test results</a></li><li><a href="/reject-cookie-banners-chrome">Reject banners in Chrome</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="https://chromewebstore.google.com/detail/cookie-away/kfgncknoeacelcjpkgkfbcklcmgnpplf">Chrome Web Store</a></li><li><a href="https://github.com/upstrategylab/cookie-away">GitHub</a></li><li><a href="https://github.com/upstrategylab/cookie-away/issues">Report a site</a></li><li><a href="https://github.com/upstrategylab/cookie-away/blob/main/PRIVACY.md">Privacy</a></li><li><a href="/styleguide">Style sheet</a></li></ul></div>
+      <div><h4>Play</h4><button class="ca-btn ca-btn--light ca-btn--sm" data-googly-toggle aria-pressed="false"><svg class="ca-i"><use href="#i-eye"/></svg><span data-label>Googly mode</span></button><button class="ca-btn ca-btn--light ca-btn--sm" data-arcade style="margin-top:var(--s-3)"><svg class="ca-i"><use href="#i-play"/></svg>Kooky’s arcade</button><p class="ca-micro" style="margin-top:var(--s-3);color:#8B8B95">Or type “cookie”.</p></div>
+    </div>
+    <div class="ca-footer__base"><span>© 2026 Up Strategy Lab · MIT licence</span><span class="h-nocookies">This site uses no cookies. Obviously.</span></div>
+  </div>
+</footer>
+
+<script src="/js/mascot.js"></script>
+<script src="/js/googly.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/home.js"></script>
+<script src="/js/demo.js"></script>
+</body>
+</html>

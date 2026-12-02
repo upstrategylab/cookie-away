@@ -37,40 +37,6 @@
   // ── Spacing
   $('#space').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<div style="width:var(--s-${n});height:var(--s-${n})" title="--s-${n}"></div>`).join('') + '<span class="sg-label" style="margin:0 0 0 8px">--s-1 … --s-10 · 4, 8, 12, 16, 24, 32, 48, 64, 96, 144px</span>';
 
-  // ── Banner demo
-  const demo = $('#demo');
-  const crumbs = (host, x, y, n = 12) => {
-    for (let i = 0; i < n; i++) {
-      const c = document.createElement('span'); c.className = 'ca-crumb';
-      const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
-      c.style.left = x + 'px'; c.style.top = y + 'px';
-      c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', Math.sin(a) * d - 20 + 'px');
-      c.style.scale = .6 + Math.random() * .8;
-      host.append(c); setTimeout(() => c.remove(), 800);
-    }
-  };
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  let playing = false;
-  async function play() {
-    if (playing) return; playing = true;
-    const page = $('.ca-browser__page', demo), banner = $('.ca-cbanner', demo), dim = $('.ca-dim', demo);
-    const mascot = $('.sg-demo-mascot', demo), toast = $('.sg-demo-toast', demo), reject = $('.is-reject', demo);
-    [banner, dim].forEach(el => el.classList.remove('is-gone')); reject.classList.remove('is-hit');
-    mascot.classList.remove('is-in'); toast.classList.remove('is-in');
-    await wait(900); mascot.classList.add('is-in');
-    await wait(700); reject.classList.add('is-hit');
-    await wait(600); CA.chomp($('svg', mascot));
-    await wait(250);
-    const r = reject.getBoundingClientRect(), p = page.getBoundingClientRect();
-    banner.classList.add('is-gone'); dim.classList.add('is-gone');
-    crumbs(page, r.left - p.left + r.width / 2, r.top - p.top);
-    await wait(500); toast.classList.add('is-in');
-    await wait(2200); toast.classList.remove('is-in');
-    playing = false;
-  }
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { play(); o.disconnect(); } }), { threshold: .6 }).observe(demo);
-  $('#replay').addEventListener('click', play);
-
   // ── Googly playground
   $('#peel').addEventListener('click', e => { e.stopPropagation(); CA.googlyMode(false); CA.peelAll(); });
 

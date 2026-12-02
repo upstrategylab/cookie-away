@@ -121,6 +121,7 @@ code { font: 500 .875em var(--f-mono); background: var(--ca-pink-soft); color: v
 .ca-card h3 { font-size: var(--t-h4); }
 .ca-card--flat { box-shadow: none; border-color: var(--ca-line); }
 .ca-card--pink { background: var(--ca-pink); }
+.ca-card--pink .ca-small, .ca-card--pink p { color: var(--ca-ink); }
 .ca-card--soft { background: var(--ca-pink-soft); }
 .ca-card--night { background: var(--ca-night-2); border-color: var(--ca-night-2); color: #C3CBE0; box-shadow: none; }
 .ca-card--night h3 { color: #fff; }
@@ -158,6 +159,13 @@ code { font: 500 .875em var(--f-mono); background: var(--ca-pink-soft); color: v
 .ca-cbanner.is-gone { animation: ca-banner-out var(--d-3) var(--ease-inout) forwards; }
 .ca-dim { position: absolute; inset: 0; background: rgba(0,0,0,.35); transition: opacity var(--d-3); }
 .ca-dim.is-gone { opacity: 0; }
+
+/* Banner demo (js/demo.js): Kooky pops in, rings "Reject all", eats the banner, a toast says what it clicked */
+.ca-demo .ca-browser__page { min-height: 340px; }
+.ca-demo__mascot { position: absolute; right: 18px; top: 58px; width: 64px; z-index: 3; opacity: 0; scale: .4; transition: opacity var(--d-2), scale var(--d-3) var(--ease-boing); }
+.ca-demo__mascot.is-in { opacity: 1; scale: 1; }
+.ca-demo__toast { position: absolute; top: 16px; left: 50%; translate: -50% -20px; opacity: 0; z-index: 4; white-space: nowrap; transition: opacity var(--d-2), translate var(--d-3) var(--ease-boing); }
+.ca-demo__toast.is-in { opacity: 1; translate: -50% 0; }
 
 /* ── Toast: "Rejected on example.com" ─────────────────────── */
 .ca-toast { display: inline-flex; align-items: center; gap: .7em; background: var(--ca-ink); color: #fff; border-radius: var(--r-pill); padding: .55em 1.1em .55em .55em; font: 600 .875rem/1.2 var(--f-sans); box-shadow: 3px 3px 0 var(--ca-pink); }

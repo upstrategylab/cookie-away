@@ -339,14 +339,14 @@
 
   <h3 class="sg-h3">Banner demo <span class="ca-eyebrow">Plays once on view, replay on click</span></h3>
   <div class="sg-bannerdemo">
-    <div class="ca-browser" id="demo">
+    <div class="ca-browser ca-demo" data-demo>
       <div class="ca-browser__bar"><i></i><i></i><i></i><span class="ca-browser__url">news.example.com/the-article-you-wanted</span><img class="ca-browser__ext" src="assets/icon48.png" alt=""></div>
       <div class="ca-browser__page">
         <div class="ca-skel ca-skel--h"></div><div class="ca-skel"></div><div class="ca-skel" style="width:92%"></div><div class="ca-skel ca-skel--img"></div><div class="ca-skel"></div><div class="ca-skel" style="width:80%"></div>
         <div class="ca-dim"></div>
         <div class="ca-cbanner"><b>We value your privacy</b>We and our 847 partners use cookies to personalise ads and content, measure performance and develop products. You can change your choices at any time.<div class="ca-cbanner__btns"><button class="is-accept" tabindex="-1">Accept all</button><button tabindex="-1" class="is-reject">Reject all</button><button class="is-manage" tabindex="-1">Manage options</button></div></div>
-        <span class="sg-demo-mascot" data-mascot></span>
-        <span class="ca-toast sg-demo-toast"><span data-mascot></span>Rejected <small>"Reject all"</small></span>
+        <span class="ca-demo__mascot" data-mascot></span>
+        <span class="ca-toast ca-demo__toast"><span data-mascot></span>Rejected <small>"Reject all"</small></span>
       </div>
     </div>
     <div class="ca-stack">
@@ -356,7 +356,7 @@
         <li>"Reject all" gets a pink ring, Kooky chomps, the banner is eaten with crumbs.</li>
         <li>A toast says what it clicked. The page underneath is finally readable.</li>
       </ol>
-      <button class="ca-btn ca-btn--ink" id="replay"><svg class="ca-i"><use href="#i-loop"/></svg>Replay</button>
+      <button class="ca-btn ca-btn--ink" data-demo-replay><svg class="ca-i"><use href="#i-loop"/></svg>Replay</button>
     </div>
   </div>
 
@@ -463,5 +463,6 @@
 <script src="js/mascot.js"></script>
 <script src="js/googly.js"></script>
 <script src="js/site.js"></script>
+<script src="js/demo.js"></script>
 <script src="styleguide.js"></script>
 </html>

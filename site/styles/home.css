@@ -121,3 +121,12 @@
 .b-filter button[aria-pressed="true"] { background: var(--ca-ink); color: #fff; }
 .b-note { font-size: var(--t-small); color: var(--ca-muted); max-width: 46rem; }
 .b-note + .b-note { margin-top: var(--s-3); }
+
+/* Question pages (e.g. /reject-cookie-banners-chrome): breadcrumb, a headline smaller than the homepage's, steps on ink */
+.ca-crumbs { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin-bottom: var(--s-5); font-size: var(--t-small); color: var(--ca-muted); }
+.ca-crumbs a { color: var(--ca-ink); font-weight: 600; }
+.l-title { font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.2rem); }
+.ca-ink .l-lead-ink { color: #C9C9CF; }
+.ca-ink .ca-steps b { color: #fff; }
+.l-steps { align-self: center; }
+.l-hero > * { min-width: 0; } /* the demo's one-line URL bar mustn't widen the grid on phones */

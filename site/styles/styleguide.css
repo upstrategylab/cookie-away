@@ -101,11 +101,6 @@
 /* Banner demo */
 .sg-bannerdemo { display: grid; gap: var(--s-6); align-items: center; }
 @media (min-width: 900px) { .sg-bannerdemo { grid-template-columns: 1.3fr 1fr; } }
-.sg-bannerdemo .ca-browser__page { min-height: 340px; }
-.sg-demo-mascot { position: absolute; right: 18px; top: 58px; width: 64px; z-index: 3; opacity: 0; scale: .4; transition: opacity var(--d-2), scale var(--d-3) var(--ease-boing); }
-.sg-demo-mascot.is-in { opacity: 1; scale: 1; }
-.sg-demo-toast { position: absolute; top: 16px; left: 50%; translate: -50% -20px; opacity: 0; z-index: 4; transition: opacity var(--d-2), translate var(--d-3) var(--ease-boing); }
-.sg-demo-toast.is-in { opacity: 1; translate: -50% 0; }
 
 /* Googly playground */
 .sg-play { position: relative; min-height: 360px; border-radius: var(--r-3); background: #fff; border: var(--bw) solid var(--ca-ink); overflow: hidden; }
