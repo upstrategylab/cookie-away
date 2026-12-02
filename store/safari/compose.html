@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Mac App Store screenshots. Rendered at 1440×900 @2x by store/safari/shots.mjs (serve the repo root first). ?s=1…4 -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/site/styles/fonts.css">
+<link rel="stylesheet" href="/site/styles/tokens.css">
+<link rel="stylesheet" href="/site/styles/components.css">
+<style>
+  html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; }
+  body { background: var(--ca-paper); display: grid; grid-template-columns: 470px 1fr; gap: 56px; align-items: center; padding: 0 72px; box-sizing: border-box; }
+  body.pink { background: var(--ca-pink); }
+  .copy h1 { font-size: 64px; line-height: 1.02; letter-spacing: -.035em; }
+  .copy p { margin-top: 24px; font-size: 22px; line-height: 1.45; color: var(--ca-ink-2); }
+  .pink .copy p { color: var(--ca-ink); }
+  .copy .brand { display: flex; align-items: center; gap: 12px; font: 700 22px var(--f-sans); color: var(--ca-ink); margin-bottom: 40px; }
+  .copy .brand img { width: 44px; height: 44px; }
+  .win { position: relative; }
+  .ca-browser { box-shadow: 10px 10px 0 var(--ca-ink); }
+  .ca-browser__bar { padding: 14px 16px; }
+  .ca-browser__bar i { width: 13px; height: 13px; }
+  .ca-browser__url { justify-content: center; font-size: 14px; height: 30px; }
+  .ca-browser__ext { width: 30px; height: 30px; }
+  .ca-browser__page { height: 600px; padding: 32px 36px; overflow: hidden; box-sizing: border-box; }
+  .ca-skel { height: 16px; } .ca-skel + .ca-skel { margin-top: 14px; }
+  .ca-skel--h { height: 30px; } .ca-skel--img { height: 190px; }
+  .ca-cbanner { font-size: 15px; padding: 22px 24px; left: 24px; right: 24px; bottom: 24px; }
+  .ca-cbanner b { font-size: 17px; }
+  .ca-cbanner__btns button { font-size: 14px; padding: 11px 18px; }
+  .kooky { position: absolute; width: 96px; z-index: 3; }
+  .kooky svg { width: 100%; height: auto; display: block; }
+  .ca-toast { position: absolute; z-index: 4; font-size: 16px; }
+  .ca-toast .ca-mascot { width: 34px; }
+  /* Settings layer */
+  .prefs { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 520px; background: #fff; border-radius: 12px; box-shadow: 0 16px 50px rgba(0,0,0,.28); font: 400 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; color: #333; border: 1px solid #ddd; overflow: hidden; }
+  .prefs header { padding: 20px 24px 8px; } .prefs header b { font-size: 18px; color: #111; }
+  .prefs .row { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-top: 1px solid #eee; }
+  .prefs .row span small { display: block; color: #777; font-size: 13px; }
+  .sw { width: 44px; height: 26px; border-radius: 13px; background: #c9c9c9; position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  .sw.on { background: #1a5cff; } .sw.on::after { left: 21px; }
+  .sw.locked { opacity: .45; }
+  .sw.hit { outline: 3px solid var(--ca-pink); outline-offset: 3px; }
+  .prefs footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px 20px; border-top: 1px solid #eee; }
+  .prefs footer button { font: 600 14px -apple-system, sans-serif; border-radius: 6px; padding: 11px 18px; border: 1px solid #1a5cff; background: #fff; color: #1a5cff; }
+  .prefs footer .primary { background: #1a5cff; color: #fff; }
+  .prefs footer .hit { outline: 3px solid var(--ca-pink); outline-offset: 2px; }
+  /* Popup */
+  .popup { position: absolute; right: 18px; top: 62px; width: 360px; height: 528px; border: 0; border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.12); background: #fff; z-index: 5; }
+  .clean .ca-skel--h { width: 62%; }
+  .pink .ca-hl { background: linear-gradient(transparent 58%, #fff 58%, #fff 92%, transparent 92%); }
+  /* Privacy card */
+  .points { display: grid; gap: 22px; }
+  .points .ca-card { display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center; padding: 26px 28px; }
+  .points .ca-card > * + * { margin-top: 0; }
+  .points .ca-icon-sticker { width: 64px; height: 64px; border-radius: 18px; }
+  .points .ca-icon-sticker svg { width: 30px; height: 30px; }
+  .points h3 { font-size: 24px; } .points p { font-size: 17px; margin-top: 4px !important; color: var(--ca-ink-2); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 10a4 4 0 0 1-.5 8z"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+</defs></svg>
+<div class="copy" id="copy"></div>
+<div class="win" id="win"></div>
+<script src="/site/js/mascot.js"></script>
+<script>
+const s = new URLSearchParams(location.search).get('s') || '1';
+const brand = '<div class="brand"><img src="/icons/icon128.png" alt="">Cookie Away for Safari</div>';
+const browser = (url, page) => `<div class="ca-browser"><div class="ca-browser__bar"><i></i><i></i><i></i><span class="ca-browser__url">${url}</span><img class="ca-browser__ext" src="/icons/icon48.png" alt=""></div><div class="ca-browser__page">${page}</div></div>`;
+const skel = '<div class="ca-skel ca-skel--h"></div><div class="ca-skel"></div><div class="ca-skel" style="width:92%"></div><div class="ca-skel ca-skel--img"></div><div class="ca-skel"></div><div class="ca-skel" style="width:86%"></div><div class="ca-skel" style="width:74%"></div>';
+const copy = (h, p) => brand + `<h1>${h}</h1><p>${p}</p>`;
+const shots = {
+  1: [copy('Says no to cookie banners <span class="ca-hl">for you</span>.', 'Cookie Away finds the banner and clicks Reject, so you can get on with what you opened the page for.'),
+      browser('news.example.com', skel + '<div class="ca-dim"></div><div class="ca-cbanner"><b>We value your privacy</b>We and our 847 partners use cookies to personalise ads and content, measure performance and develop products.<div class="ca-cbanner__btns"><button class="is-accept">Accept all</button><button class="is-reject is-hit">Reject all</button><button class="is-manage">Manage options</button></div></div><span class="kooky" data-mascot style="right:30px;top:150px"></span>')],
+  2: [copy('Even when Reject is <span class="ca-hl">hidden</span>.', 'No Reject button? It opens the settings, switches off every optional category and saves your answer.'),
+      browser('shop.example.com', skel + '<div class="ca-dim"></div><div class="prefs"><header><b>Cookie settings</b></header><div class="row"><span>Strictly necessary<small>Always active</small></span><i class="sw on locked"></i></div><div class="row"><span>Analytics<small>Helps us improve the site</small></span><i class="sw"></i></div><div class="row"><span>Marketing<small>Personalised ads</small></span><i class="sw"></i></div><div class="row"><span>Personalisation<small>Content picked for you</small></span><i class="sw hit"></i></div><footer><button>Accept all</button><button class="primary hit">Save my choices</button></footer></div><span class="kooky" data-mascot style="right:30px;top:40px"></span>')],
+  3: [copy('Shows you what it did on <span class="ca-hl">every site</span>.', 'Rejected, switched off in the settings, or left for you. Turn it off for any site, or report a banner it missed.'),
+      browser('shop.example.com', '<div class="clean">' + skel + skel + '</div>') + '<iframe class="popup" src="/popup/index.html"></iframe>'],
+  4: [copy('Private <span class="ca-hl">by default</span>.', 'Free, open source and made to be boring with your data.'),
+      '<div class="points"><article class="ca-card"><span class="ca-icon-sticker"><svg class="ca-i"><use href="#i-cloud"/></svg></span><div><h3>No account, no server</h3><p>Nothing to sign up for, and nothing reports back to us.</p></div></article><article class="ca-card ca-card--soft"><span class="ca-icon-sticker" style="background:#fff"><svg class="ca-i"><use href="#i-lock"/></svg></span><div><h3>Settings stay on your Mac</h3><p>No analytics and no tracking. Obviously.</p></div></article><article class="ca-card"><span class="ca-icon-sticker"><svg class="ca-i"><use href="#i-code"/></svg></span><div><h3>Code you can read</h3><p>MIT licensed on GitHub, with every test result published.</p></div></article></div>'],
+};
+document.getElementById('copy').innerHTML = shots[s][0];
+document.getElementById('win').innerHTML = shots[s][1];
+if (s === '4') document.body.classList.add('pink');
+document.querySelectorAll('[data-mascot]').forEach(el => { el.innerHTML = window.CA_MASCOT || ''; });
+</script>
+</body>
+</html>
