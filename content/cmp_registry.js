@@ -73,7 +73,7 @@
         'accetta tutto', 'accetta', 'accetto',
         'aceitar tudo', 'aceitar', 'concordo',
         'alles accepteren', 'accepteren', 'akkoord',
-        'godkänn alla', 'godkänn', 'jag godkänner', 'acceptera alla', 'acceptera', 'tillåt alla', 'okej',
+        'godkänn alla', 'godkänn', 'jag godkänner', 'acceptera alla', 'acceptera', 'tillåt alla', 'okej', 'jag förstår',
         'accepter alle', 'godta alle', 'godta', 'aksepter',
         'hyväksy kaikki', 'hyväksy',
         'zaakceptuj wszystkie', 'akceptuj wszystkie', 'zezwól na wszystkie', 'zgadzam się', 'zaakceptuj', 'akceptuję', 'akceptuj', 'zezwól', 'přijmout vše', 'přijmout', 'súhlasím',
@@ -96,6 +96,8 @@
         'gerenciar opções', 'configurações', 'opções',
         'opties beheren', 'instellingen', 'instellen', 'aanpassen',
         'fler alternativ', 'inställningar', 'hantera', 'anpassa',
+        // Written as one word (auctionet.com)
+        'cookieinställningar', 'cookieeinstellungen', 'cookieindstillinger', 'cookieinnstillinger', 'cookieinstellingen',
         'indstillinger', 'tilpas', 'innstillinger', 'administrer', 'asetukset', 'muokkaa',
         'więcej opcji', 'spersonalizuj', 'dostosuj', 'personalizuj', 'preferencje', 'zarządzaj', 'ustawienia', 'spravovat', 'nastavení'
     ];
@@ -441,6 +443,18 @@
         '[id*="cookie" i]', '[class*="cookie" i]', '[id*="privacy" i]', '[class*="privacy" i]', '[class*="cmp" i]'
     ].join(',');
 
+    // Settings where every optional switch is already off (inet.se, auctionet.com): saving as-is is the reject.
+    // Not for opt-out boxes ("Do not sell"), where unticked means consent.
+    function isAllOffLayer(el) {
+        const text = (el.textContent || '').toLowerCase();
+        if (text.length > 8000 || !/cookie|consent|kakor|samtyck|samtykke|einwilligung/.test(text) || findToggles(el).length) return false;
+        const boxes = [...el.querySelectorAll('input[type="checkbox"], [role="switch"], [role="checkbox"]')].filter(box =>
+            !box.disabled && box.getAttribute('aria-disabled') !== 'true' && !isRequiredToggle(box) &&
+            (isVisible(box) || (box.parentElement && isVisible(box.parentElement))));
+        if (!boxes.length || /opt.?out|do.?not.?sell|ccpa/.test(text)) return false;
+        return !!findSave(el);
+    }
+
     // The settings layer that appeared after clicking "Manage options".
     function findLayer(banner, hints = {}) {
         const roots = collectRoots();
@@ -453,15 +467,22 @@
             if (el && el.querySelector('input[type="checkbox"]:not(:disabled), [role="switch"]:not([aria-disabled="true"])') && findSave(el, hints)) return el;
         }
         const found = [];
-        if (isVisible(banner) && hasLayerControls(banner)) found.push(banner);
+        const allOff = [];
+        if (isVisible(banner)) {
+            if (hasLayerControls(banner)) found.push(banner);
+            else if (isAllOffLayer(banner)) allOff.push(banner);
+        }
         for (const root of roots) {
             for (const el of root.querySelectorAll(LAYER_SELECTOR)) {
                 if (el === banner || el.tagName === 'BODY' || el.tagName === 'HTML' || !isVisible(el)) continue;
                 if (hasLayerControls(el)) found.push(el);
+                else if (isAllOffLayer(el)) allOff.push(el);
             }
         }
-        // Outermost wins so the whole dialog (tabs, footer, Save) is in scope
-        return found.find(el => !found.some(o => o !== el && o.contains(el))) || null;
+        // Outermost wins so the whole dialog (tabs, footer, Save) is in scope.
+        // Nothing to switch off: innermost, so Save can't be some other form's button.
+        return found.find(el => !found.some(o => o !== el && o.contains(el))) ||
+            allOff.find(el => !allOff.some(o => o !== el && el.contains(o))) || null;
     }
 
     // Returns { kind: 'reject' | 'settings', toggles, layer } or null if this route didn't work.
@@ -476,6 +497,8 @@
             if (hints.handoff) return { kind: 'handoff' };
             layer = await waitFor(() => findLayer(banner, hints));
             if (!layer) return null;
+            // Switches can render off and flip on once the site loads its defaults
+            if (!findToggles(layer).length) await wait(400);
         }
 
         // 1. "Reject all" / "Object all" inside the layer. The layer's container can appear
@@ -673,7 +696,14 @@
             accept: ['.cmplz-accept']
         },
         { name: 'Osano', banner: '.osano-cm-window', reject: ['.osano-cm-denyAll', '.osano-cm-deny'], accept: ['.osano-cm-accept'] },
-        { name: 'TrustArc', banner: '#truste-consent-track', reject: ['#truste-consent-required'], accept: ['#truste-consent-button'] },
+        {
+            name: 'TrustArc',
+            banner: '#truste-consent-track',
+            reject: ['#truste-consent-required'],
+            // US notices only have "OK" and "Adjust preferences"; the preference centre is in a shadow root (twilio.com)
+            settings: { open: ['#truste-show-consent'], layer: '.wrapper:has(.declineAllButtonLower)', reject: ['.declineAllButtonLower'] },
+            accept: ['#truste-consent-button']
+        },
         {
             name: 'CookieFirst',
             // Newer versions mount <dialog class="cookiefirst-root"> (apteline.pl, recepta.pl)
@@ -703,7 +733,8 @@
             accept: ['[fs-cc="allow"]', '[fs-consent-element="allow"]']
         },
         { name: 'Ketch', banner: '#lanyard_root', reject: ['[aria-label="Reject All" i]', '#ketch-banner-button-secondary'], accept: ['#ketch-banner-button-primary'] },
-        { name: 'Silktide', banner: '#silktide-wrapper', reject: ['.silktide-reject-all', '#silktide-banner .reject-all'], accept: ['.silktide-accept-all'] },
+        // Not #silktide-wrapper: it keeps a floating cookie icon after the choice, which reopens the preferences (eu-startups.com)
+        { name: 'Silktide', banner: '#silktide-banner', reject: ['.silktide-reject-all', '#silktide-banner .reject-all'], accept: ['.silktide-accept-all', '#silktide-banner .accept-all'] },
         // The buttons live in a blank iframe; the page around it only holds #main-cookie-banner
         { name: 'Secure Privacy', banner: '#main-cookie-banner.sp-banner-show, [id^="banner-"].sp-banner-show', reject: ['.evSpRejectBtn'], accept: ['.evSpAcceptBtn'] }
     ];

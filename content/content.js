@@ -278,6 +278,9 @@
 
         if (STRONG_CLASS.test(classId) && (hits >= 1 || text.length > 20)) return 'yes';
         if (hits >= 2) return 'yes';
+        // One consent word in a dialog that calls itself "Cookies" (inet.se)
+        const named = '[role="dialog"][aria-label*="cookie" i], [aria-modal="true"][aria-label*="cookie" i]';
+        if (hits === 1 && (el.matches(named) || el.querySelector(named))) return 'yes';
         // One consent word plus both a reject and an accept button (Google's dialog in Swedish only says "cookies")
         if (hits === 1 && buttons.some(b => matchesAny(b.label, REJECT)) && buttons.some(b => matchesAny(b.label, ACCEPT))) return 'yes';
         // Unreadable overlay (unknown language?): worth asking Jev, unless it's site navigation
