@@ -6,6 +6,8 @@ App Store Connect → Apps → Cookie Away (Apple ID 6841988925), macOS. Build a
 **Subtitle (30):** Rejects cookie banners for you
 **Category:** Productivity (secondary: Utilities)
 **Price:** Free · **Availability:** all countries
+
+_App Review 2.3.7 (22 Dec 2026): no price words ("free") in screenshots or promotional text; the description may mention it._
 **Privacy:** Data Not Collected
 **Privacy policy URL:** https://github.com/upstrategylab/cookie-away/blob/main/PRIVACY.md
 **Support URL:** https://github.com/upstrategylab/cookie-away/issues
@@ -13,7 +15,7 @@ App Store Connect → Apps → Cookie Away (Apple ID 6841988925), macOS. Build a
 **Copyright:** 2026 Upstrat Lab AB
 
 **Promotional text (170):**
-Cookie Away clicks Reject on cookie banners for you, even when it’s hidden behind a settings screen. Free and open source, and your settings never leave your Mac.
+Cookie Away clicks Reject on cookie banners for you, even when it’s hidden behind a settings screen. Open source, and your settings never leave your Mac.
 
 **Keywords (100):**
 cookie,cookies,banner,consent,reject,gdpr,privacy,popup,blocker,decline,tracking,notice,safari
