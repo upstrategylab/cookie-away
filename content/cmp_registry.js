@@ -11,7 +11,8 @@
  * - checkGlobal (optional): true if the consent tool's script is on the page
  * - reject / accept: button selectors, strongest first
  * - settings: { open, layer, reject, save } selectors for the "Manage options" route
- *   (firstLayer: true when the layer can be the first thing shown, so handle it before the provider's reject)
+ *   (firstLayer: true when the layer can be the first thing shown, so handle it before the provider's reject;
+ *   offButtons: the "Off" half of on/off button pairs whose category is still on, for switches that aren't inputs)
  * - skip (optional): buttons never to click, e.g. Sourcepoint's paid "reject" routes
  */
 
@@ -554,6 +555,13 @@
                 toggles++;
             }
         }
+        // On/off button pairs instead of switches (Commanders Act): press "Off" where the category is on
+        if (hints.offButtons) {
+            for (const btn of [...layer.querySelectorAll(hints.offButtons)].slice(0, 40)) {
+                btn.click();
+                toggles++;
+            }
+        }
         // Consent levels as radio buttons: pick the necessary-only level
         const radio = minimalRadio(layer);
         if (radio && !radio.checked) {
@@ -563,7 +571,9 @@
         if (toggles) await wait(250);
 
         // 4. Save. Never while an optional switch is still on: saving would consent to it.
-        if (findToggles(layer).length) return clicked ? { kind: 'reject', toggles, layer } : null;
+        if (findToggles(layer).length || (hints.offButtons && layer.querySelector(hints.offButtons))) {
+            return clicked ? { kind: 'reject', toggles, layer } : null;
+        }
         const save = findSave(layer, hints);
         if (!save || !safeClick(save)) return clicked ? { kind: 'reject', toggles, layer } : null;
         return { kind: 'settings', toggles: toggles + clicked, layer };
@@ -739,6 +749,22 @@
             banner: '#cookie_consent:has(#cookie_consent_manage_rec)',
             settings: { open: ['#cookie_consent_manage'], layer: '#cookie_consent_manager', save: ['#cookie_consent_manager_confirm'] },
             accept: ['#cookie_consent_manage_rec', '#cookie_consent_manager_accept']
+        },
+        {
+            name: 'Commanders Act',
+            // TrustCommander. Some banners only offer Accept and "Manage cookies", which opens the settings in
+            // an iframe from cdn.trustcommander.net; this script runs there too (all_frames) and saves from it.
+            // The settings start with every optional category off (mrporter.com).
+            detect: (root = document) => location.hostname === 'cdn.trustcommander.net'
+                ? visible(root, '#privacy-cat-modal')
+                : visible(root, '#footer_tc_privacy, #popin_tc_privacy'),
+            settings: {
+                open: ['#footer_tc_privacy_button_2', '#popin_tc_privacy_button_2'], handoff: true,
+                layer: '#privacy-cat-modal', firstLayer: true,
+                offButtons: '.btn-toggle:not(.hide):has(> .btn-yes.btn-primary) > .btn-no',
+                save: ['#privacy-cat-modal .modal-footer button.btn-primary:not(#custom-accept-all-btn)']
+            },
+            accept: ['#footer_tc_privacy_button', '#popin_tc_privacy_button', '#custom-accept-all-btn']
         },
         {
             name: 'Ketch',
