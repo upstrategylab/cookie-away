@@ -11,6 +11,7 @@
  * - checkGlobal (optional): true if the consent tool's script is on the page
  * - reject / accept: button selectors, strongest first
  * - settings: { open, layer, reject, save } selectors for the "Manage options" route
+ *   (firstLayer: true when the layer can be the first thing shown, so handle it before the provider's reject)
  * - skip (optional): buttons never to click, e.g. Sourcepoint's paid "reject" routes
  */
 
@@ -487,7 +488,7 @@
 
     // Returns { kind: 'reject' | 'settings', toggles, layer } or null if this route didn't work.
     async function rejectViaSettings(banner, hints = {}) {
-        let layer = hasLayerControls(banner, hints) ? banner : null;
+        let layer = hints.isLayer || hasLayerControls(banner, hints) ? banner : null;
 
         if (!layer) {
             const open = hints.openElement || query(hints.open) ||
@@ -732,7 +733,23 @@
             settings: { open: ['[fs-cc="open-preferences"]', '[fs-consent-element="open-preferences"]'], layer: '[fs-cc="preferences"], [fs-consent-element="preferences"]', save: ['[fs-cc="submit"]', '[fs-consent-element="submit"]'] },
             accept: ['[fs-cc="allow"]', '[fs-consent-element="allow"]']
         },
-        { name: 'Ketch', banner: '#lanyard_root', reject: ['[aria-label="Reject All" i]', '#ketch-banner-button-secondary'], accept: ['#ketch-banner-button-primary'] },
+        {
+            name: 'Askås',
+            // Swedish shop platform: span "buttons", no Reject; the settings start with every optional box unticked (caiacosmetics.se)
+            banner: '#cookie_consent:has(#cookie_consent_manage_rec)',
+            settings: { open: ['#cookie_consent_manage'], layer: '#cookie_consent_manager', save: ['#cookie_consent_manager_confirm'] },
+            accept: ['#cookie_consent_manage_rec', '#cookie_consent_manager_accept']
+        },
+        {
+            name: 'Ketch',
+            // #lanyard_root itself has no size and the fixed dialog sits too deep for isVisible to find
+            checkGlobal: () => !!document.getElementById('lanyard_root'),
+            detect: () => query(['#lanyard_root #ketch-banner', '#lanyard_root #ketch-modal', '#lanyard_root [role="dialog"]', '#lanyard_root']),
+            reject: ['#ketch-banner-button-secondary', '[aria-label="Reject All" i]'],
+            // Sometimes the purposes modal comes first; its Reject All only switches off, Confirm saves (apollo.io)
+            settings: { layer: '#ketch-purposes-modal', firstLayer: true, reject: ['#ketch-purposes-modal [aria-label="Reject All" i]'], save: ['#ketch-purposes-modal [aria-label="Confirm" i]'] },
+            accept: ['#ketch-banner-button-primary']
+        },
         // Not #silktide-wrapper: it keeps a floating cookie icon after the choice, which reopens the preferences (eu-startups.com)
         { name: 'Silktide', banner: '#silktide-banner', reject: ['.silktide-reject-all', '#silktide-banner .reject-all'], accept: ['.silktide-accept-all', '#silktide-banner .accept-all'] },
         // The buttons live in a blank iframe; the page around it only holds #main-cookie-banner
@@ -760,6 +777,14 @@
     // Shared by known providers and heuristic banners.
     // Returns { kind, toggles?, layer? } on a click, or null if nothing suitable was found.
     async function resolveBanner(banner, provider = {}, { deep = true, allowAccept = true } = {}) {
+        // The provider's settings layer is what's showing (Ketch's purposes modal on apollo.io): its
+        // "Reject all" only switches things off, so go through the settings route, which also saves
+        const shownLayer = deep && provider.settings && provider.settings.firstLayer ? query([provider.settings.layer]) : null;
+        if (shownLayer && isVisible(shownLayer) && findSave(shownLayer, provider.settings)) {
+            const viaLayer = await rejectViaSettings(shownLayer, { ...provider.settings, isLayer: true, skip: provider.skip });
+            if (viaLayer) return viaLayer;
+        }
+
         const rejectSel = query(provider.reject);
         if (rejectSel && !matchesAny(labelOf(rejectSel), PAYWALL) && safeClick(rejectSel)) return { kind: 'reject', label: labelOf(rejectSel) };
 
